@@ -1,0 +1,38 @@
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.5.6
+    container_name: es
+    environment:
+      - discovery.type=single-node        # один узел, не кластер
+      - xpack.security.enabled=false      # без логина и HTTPS — ТОЛЬКО для локальной разработки
+      - ES_JAVA_OPTS=-Xms512m -Xmx512m    # ограничиваем память, иначе ES займёт половину RAM
+    ports:
+      - "9200:9200"
+    volumes:
+      - es-data:/usr/share/elasticsearch/data
+
+  kibana:
+    image: docker.elastic.co/kibana/kibana:9.5.6
+    container_name: kibana
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+    ports:
+      - "5601:5601"
+    depends_on:
+      - elasticsearch
+
+  postgres:
+    image: postgres:17
+    container_name: merchant-pg
+    environment:
+      - POSTGRES_DB=merchants
+      - POSTGRES_USER=merchant
+      - POSTGRES_PASSWORD=merchant
+    ports:
+      - "5433:5432"
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+
+volumes:
+  es-data:
+  pg-data:

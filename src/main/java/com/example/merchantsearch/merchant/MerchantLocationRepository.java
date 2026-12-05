@@ -8,7 +8,5 @@ import java.util.List;
 import java.util.Optional;
 
 public interface MerchantLocationRepository extends JpaRepository<MerchantLocation, Long> {
-    Optional<MerchantLocation> findByBin(String bin);
-
     List<MerchantLocation> findAllByBinIn(Collection<String> bins);
 }

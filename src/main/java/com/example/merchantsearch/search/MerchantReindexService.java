@@ -3,7 +3,6 @@ package com.example.merchantsearch.search;
 import com.example.merchantsearch.merchant.MerchantLocation;
 import com.example.merchantsearch.merchant.MerchantLocationRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.elasticsearch.core.geo.GeoPoint;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
